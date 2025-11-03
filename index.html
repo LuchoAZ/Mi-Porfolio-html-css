@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio - Luciano Aguilera</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#home" class="brand-link"><span class="brand-name">Luciano Aguilera</span></a>
+      </div>
+      <nav class="socials">
+        <a href="https://github.com/LuchoAZ" aria-label="GitHub" class="icon-btn">GitHub</a>
+        <a href="https://www.linkedin.com/in/luciano-aguilera-zalazar-094b36379" aria-label="LinkedIn" class="icon-btn">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="photo-col">
+        <img src="assets/profile.svg" alt="Mi foto" class="profile-photo">
+      </div>
+      <div class="info-col">
+        <div class="card skills-card">
+          <h2>Habilidades técnicas</h2>
+          <ul class="skills-list">
+            <li class="skill" data-skill="html">
+              <div class="skill-inner">
+                <div class="front">HTML5</div>
+                <div class="back"><img src="assets/html.svg" alt="HTML5"></div>
+              </div>
+            </li>
+            <li class="skill" data-skill="css">
+              <div class="skill-inner">
+                <div class="front">CSS3</div>
+                <div class="back"><img src="assets/css.svg" alt="CSS3"></div>
+              </div>
+            </li>
+            <li class="skill" data-skill="js">
+              <div class="skill-inner">
+                <div class="front">JavaScript</div>
+                <div class="back"><img src="assets/js.svg" alt="JavaScript"></div>
+              </div>
+            </li>
+            <li class="skill" data-skill="react">
+              <div class="skill-inner">
+                <div class="front">React</div>
+                <div class="back"><img src="assets/react.svg" alt="React"></div>
+              </div>
+            </li>
+            <li class="skill" data-skill="node">
+              <div class="skill-inner">
+                <div class="front">Node.js</div>
+                <div class="back"><img src="assets/node.svg" alt="Node.js"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-card card">
+          <h3>Correo / contacto</h3>
+          <div class="contact-row">
+            <input id="emailInput" readonly value="LuchoAguileraZa@gmail.com" class="email-field" />
+            <button id="copyBtn" class="copy-btn">Copiar correo</button>
+          </div>
+        </div>
+
+        <div class="about-card card">
+          <h3>Sobre mi</h3>
+          <p>Soy Luciano Aguilera, desarrollador web. Me interesa crear interfaces limpias y funcionales, y mostrar mis proyectos de forma profesional.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+      <h4 class="section-title">Algunos de mis tabajos</h4>
+      <div class="projects-grid">
+        <article class="project-card card">
+          <div class="project-thumb">Imagen 1</div>
+          <h5>My Figma design system</h5>
+          <p class="muted">Design system</p>
+        </article>
+        <article class="project-card card">
+          <div class="project-thumb">Imagen 2</div>
+          <h5>My UI design book</h5>
+          <p class="muted">Book</p>
+        </article>
+        <article class="project-card card">
+          <div class="project-thumb">Imagen 3</div>
+          <h5>Creating a lean design system</h5>
+          <p class="muted">Design system</p>
+        </article>
+      </div>
+
+      <div class="more-btn-wrap">
+        <button class="more-btn">Más trabajos</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2025 - Portfolio de Luciano Aguilera
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

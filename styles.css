@@ -1,0 +1,482 @@
+/* =========================================================
+   VARIABLES Y CONFIGURACIÓN BASE
+   ========================================================= */
+:root {
+  --blue-dark: #1E3A8A;
+  --blue-light: #3B82F6;
+  --white: #FFFFFF;
+  --grey: #DFE1E6;
+  --container-width: 1000px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  margin: 0;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.container {
+  width: 90%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   ENCABEZADO (HEADER)
+   ========================================================= */
+.site-header {
+  background: var(--blue-dark);
+  color: var(--white);
+  padding: 14px 0;
+  border-radius: 14px;
+  margin: 18px auto 0;
+  box-shadow: 0 4px 0 rgba(30, 58, 138, 0.12);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-link {
+  background: var(--blue-dark);
+  padding: 8px 16px;
+  border-radius: 10px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.brand-name {
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.socials .icon-btn {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--white);
+  text-decoration: none;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   SECCIÓN PRINCIPAL (HERO)
+   ========================================================= */
+.hero {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 18px;
+  align-items: start;
+  background: var(--white);
+  padding: 28px;
+  border-radius: 14px;
+  margin: 22px 0;
+  border: 6px solid rgba(0, 0, 0, 0.04);
+}
+
+.photo-col {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.profile-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 6px solid var(--blue-light);
+  background: #e6eefc;
+  display: block;
+}
+
+/* =========================================================
+   TARJETAS (GENÉRICAS)
+   ========================================================= */
+.card {
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  margin-bottom: 14px;
+}
+
+/* =========================================================
+   HABILIDADES CON EFECTO FLIP
+   ========================================================= */
+.skills-card h2 {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--blue-dark);
+  margin: 0 0 8px 0;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill {
+  perspective: 800px;
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.skill-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transform-style: preserve-3d;
+  transition: transform 0.7s;
+  border-radius: 12px;
+}
+
+.skill:hover .skill-inner {
+  transform: rotateY(180deg);
+}
+
+.skill .front,
+.skill .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+}
+
+.skill .back {
+  transform: rotateY(180deg);
+  background: var(--white);
+}
+
+.skill img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+
+/* Colores por tecnología */
+.skill[data-skill="html"] .front { background: #E34F26; color: #fff; }
+.skill[data-skill="css"] .front { background: #1572B6; color: #fff; }
+.skill[data-skill="js"] .front { background: #F7DF1E; color: #000; }
+.skill[data-skill="react"] .front { background: #61DAFB; color: #000; }
+.skill[data-skill="node"] .front { background: #339933; color: #fff; }
+
+/* =========================================================
+   FORMULARIO DE CONTACTO
+   ========================================================= */
+.contact-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.email-field {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid rgba(0, 0, 0, 0.06);
+  font-weight: 600;
+}
+
+/* =========================================================
+   BOTÓN "COPIAR CORREO" CON ANIMACIÓN DE CARGA
+   ========================================================= */
+.copy-btn {
+  background: var(--blue-light);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.copy-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background: #22c55e;
+  z-index: 0;
+  transition: width 1s linear;
+}
+
+.copy-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.copy-btn:active {
+  transform: scale(0.97);
+}
+
+.copy-btn.loading::before {
+  width: 100%;
+}
+
+.copy-btn.success {
+   background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+/* =========================================================
+   EFECTOS DE HOVER EN BOTONES (EXCEPTO SKILLS)
+   ========================================================= */
+button,
+.copy-btn,
+.more-btn,
+.icon-btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+button:hover,
+.copy-btn:hover,
+.more-btn:hover,
+.icon-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:active,
+.copy-btn:active,
+.more-btn:active,
+.icon-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.copy-btn:hover,
+.more-btn:hover {
+  background: linear-gradient(90deg,#60a5fa);
+}
+
+.copy-btn.success:hover {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+/* =========================================================
+   SECCIÓN DE PROYECTOS
+   ========================================================= */
+.about-card p {
+  margin: 8px 0 0 0;
+}
+
+.projects-section {
+  padding: 18px 0;
+}
+
+.section-title {
+  text-align: center;
+  color: rgba(15, 23, 42, 0.6);
+  letter-spacing: 2px;
+  margin: 8px 0 18px 0;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.project-card {
+  padding: 14px;
+  text-align: left;
+}
+
+.project-thumb {
+  height: 100px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+}
+
+.more-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.more-btn {
+  background: var(--blue-light);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* =========================================================
+   PIE DE PÁGINA (FOOTER)
+   ========================================================= */
+.site-footer {
+  background: var(--blue-light);
+  color: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 22px auto 40px;
+  max-width: var(--container-width);
+}
+
+/* =========================================================
+   VERSIÓN RESPONSIVE
+   ========================================================= */
+
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 160px 1fr;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .profile-photo {
+    width: 120px;
+    height: 120px;
+    border-width: 4px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skills-card h2,
+  .section-title {
+    font-size: 15px;
+  }
+
+  .skill {
+    width: 90px;
+    height: 90px;
+  }
+
+  .site-header {
+    padding: 10px 0;
+  }
+
+  .brand-link {
+    font-size: 14px;
+  }
+}
+
+/* --- Celulares (pantallas pequeñas, hasta 600px) --- */
+@media (max-width: 600px) {
+  /* Hero en una sola columna */
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+    padding: 22px 16px;
+    background: var(--white);
+    border-radius: 14px;
+  }
+
+  /* Foto centrada arriba */
+  .photo-col {
+    order: -1;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .profile-photo {
+    width: 130px;
+    height: 130px;
+    border: 5px solid var(--blue-light);
+  }
+
+  /* Contenido centrado */
+  .info-col {
+    text-align: center;
+  }
+
+  /* Tarjetas más compactas */
+  .card {
+    padding: 14px;
+    text-align: center;
+  }
+
+  /* Skills más chicas y centradas */
+  .skills-list {
+    justify-content: center;
+  }
+
+  .skill {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* Botones sociales */
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .icon-btn {
+    background: var(--blue-light);
+    padding: 10px 16px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+
+  .icon-btn:hover {
+    background: #60a5fa;
+    transform: translateY(-2px);
+  }
+
+  /* Espaciado general */
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Footer y botones adaptados */
+  .site-footer {
+    font-size: 14px;
+    padding: 12px;
+    margin-bottom: 20px;
+  }
+
+  .copy-btn,
+  .more-btn {
+    width: 100%;
+    max-width: 300px;
+    font-size: 15px;
+  }
+}
